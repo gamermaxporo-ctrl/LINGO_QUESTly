@@ -90,15 +90,9 @@ const chapters = [
     persian: "یادگیری آزاد",
     description: "تمرین آزاد و مسیر KSC",
     number: "04"
-  },
-  {
-    id: "vocabulary",
-    name: "Vocabulary",
-    persian: "واژگان",
-    description: "گسترش دایره لغات انگلیسی",
-    number: "05"
   }
 ];
+
 
 /* ---------- Navigation ---------- */
 
