@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "LINGO QUESTly",
+  "short_name": "LINGO",
+  "description": "An endless English learning adventure",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff"
+}
