@@ -105,7 +105,7 @@ window.LINGO_STORE = {
   ],
 
   avatarRules: {
-    minimumPresets: 1000,
+    minimumPresets: 1500,
     readyMadeTier: "RANGO",
     maleCategory: "male",
     femaleCategory: "female",
