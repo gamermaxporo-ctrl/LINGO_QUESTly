@@ -401,6 +401,28 @@ if (id === "shop") {
       document.getElementById("mainMenu").style.display = "grid";
       document.querySelector(".section-title").style.display = "block";
     }
+    function showShopCategory(category) {
+  const shopItems = document.getElementById("shopItems");
+
+  if (!shopItems) return;
+
+  const categories = {
+    avatars: "آواتارهای آماده",
+    customization: "شخصی‌سازی آواتار",
+    stickers: "استیکرهای تلگرام",
+    messages: "پیام‌های MYTHIC",
+    folix: "اشتراک‌های فولیکس"
+  };
+
+  const title = categories[category];
+
+  if (!title) return;
+
+  shopItems.innerHTML = `
+    <h3>${title}</h3>
+    <p>به‌زودی آیتم‌های این بخش نمایش داده می‌شوند.</p>
+  `;
+    }
   </script>
 </body>
 </html>
