@@ -1,5 +1,4 @@
 
-PRAGMA foreign_keys = ON;
 
 -- =========================================
 -- LINGO QUESTly | K1
