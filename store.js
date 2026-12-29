@@ -135,21 +135,62 @@ window.LINGO_STORE = {
 
   // Telegram sticker collections
   stickers: {
-    telegram: {
-      title: "Telegram Stickers",
+     
+telegram: {
+
+  title: "Telegram Stickers",
+
+  enabled: true,
+
+  collectionMode: "complete-packs",
+
+  packs: [
+
+    {
+      id: "classic_memes",
+      title: "Classic Memes",
       enabled: true,
-      collectionMode: "complete-packs",
-      categories: [
-        "memes",
-        "cats",
-        "animals",
-        "funny",
-        "reactions",
-        "animated",
-        "popular"
-      ],
-      raritySystem: "standard"
+      completeness: "full-pack"
     },
+
+    {
+      id: "meme_pack",
+      title: "Meme_pack",
+      enabled: true,
+      completeness: "full-pack"
+    },
+
+    {
+      id: "real_memes",
+      title: "Real Memes",
+      enabled: true,
+      completeness: "full-pack"
+    },
+
+    {
+      id: "memeblog_gif",
+      title: "Memeblog GIF",
+      enabled: true,
+      completeness: "full-pack",
+      animated: true
+    }
+
+  ],
+
+  categories: [
+    "memes",
+    "cats",
+    "animals",
+    "funny",
+    "reactions",
+    "animated",
+    "popular"
+  ],
+
+  raritySystem: "standard"
+
+},
+
 
     userReferenceCollection: {
       title: "Selected Meme Stickers",
