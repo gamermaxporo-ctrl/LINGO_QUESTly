@@ -418,11 +418,28 @@ if (id === "shop") {
 
   if (!title) return;
 
+      if (category === "stickers") {
+  const telegram = window.LINGO_STORE?.stickers?.telegram;
+  const packs = telegram?.packs || [];
+
   shopItems.innerHTML = `
     <h3>${title}</h3>
-    <p>به‌زودی آیتم‌های این بخش نمایش داده می‌شوند.</p>
+    <p>مجموعه‌های استیکر تلگرام</p>
+    <div class="sticker-packs">
+      ${packs.map(pack => `
+        <div class="menu-card">
+          <h3>${pack.title}</h3>
+          <p>مجموعه کامل استیکر</p>
+        </div>
+      `).join("")}
+    </div>
   `;
-    }
+} else {
+  shopItems.innerHTML = `
+    <h3>${title}</h3>
+    <p>آیتم‌های این بخش به‌زودی نمایش داده می‌شوند.</p>
+  `;
+      }
   </script>
 </body>
 </html>
