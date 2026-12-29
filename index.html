@@ -418,7 +418,33 @@ if (id === "shop") {
 
   if (!title) return;
 
-      if (category === "stickers") {
+      if (category === "avatars") {
+
+  const avatarCategories = [
+    ["animation", "انیمیشن"],
+    ["anime", "انیمه"],
+    ["iranian_actors", "بازیگران ایرانی"],
+    ["international_actors", "بازیگران خارجی"],
+    ["wrestling", "کشتی‌کج"]
+  ];
+
+  shopItems.innerHTML = `
+    <h3>آواتارهای آماده RANGO</h3>
+    <p>هدف کاتالوگ: ۱۵۰۰ آواتار اختصاصی</p>
+    <p>همه با پس‌زمینه رنگین‌کمانی متحرک</p>
+
+    <div class="sticker-packs">
+      ${avatarCategories.map(item => `
+        <div class="menu-card">
+          <h3>${item[1]}</h3>
+          <p>مشاهده آواتارها</p>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+} else if (category === "stickers") {
+
   const telegram = window.LINGO_STORE?.stickers?.telegram;
   const packs = telegram?.packs || [];
 
@@ -434,11 +460,14 @@ if (id === "shop") {
       `).join("")}
     </div>
   `;
+
 } else {
+
   shopItems.innerHTML = `
     <h3>${title}</h3>
     <p>آیتم‌های این بخش به‌زودی نمایش داده می‌شوند.</p>
   `;
+
       }
   </script>
 </body>
