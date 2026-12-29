@@ -419,29 +419,73 @@ if (id === "shop") {
   if (!title) return;
 
       if (category === "avatars") {
+const catalog = window.LINGO_AVATAR_CATALOG;
 
-  const avatarCategories = [
-    ["animation", "انیمیشن"],
-    ["anime", "انیمه"],
-    ["iranian_actors", "بازیگران ایرانی"],
-    ["international_actors", "بازیگران خارجی"],
-    ["wrestling", "کشتی‌کج"]
-  ];
+const avatars = Array.isArray(catalog?.avatars)
+  ? catalog.avatars
+  : [];
 
-  shopItems.innerHTML = `
-    <h3>آواتارهای آماده RANGO</h3>
-    <p>هدف کاتالوگ: ۱۵۰۰ آواتار اختصاصی</p>
-    <p>همه با پس‌زمینه رنگین‌کمانی متحرک</p>
+const avatarCategories = catalog?.categories || [];
 
-    <div class="sticker-packs">
-      ${avatarCategories.map(item => `
+const categoryNames = {
+  animation: "انیمیشن",
+  anime: "انیمه",
+  iranian_actors: "بازیگران ایرانی",
+  international_actors: "بازیگران خارجی",
+  wrestling: "کشتی‌کج"
+};
+
+const escapeHTML = (value) =>
+  String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+
+shopItems.innerHTML = `
+  <h3>آواتارهای آماده RANGO</h3>
+  <p>هدف کاتالوگ: حداقل ۱۵۰۰ آواتار</p>
+  <p>تعداد ثبت‌شده: ${avatars.length}</p>
+
+  <div class="sticker-packs">
+    ${avatarCategories.map(category => {
+      const items = avatars.filter(
+        avatar => avatar.category === category.id
+      );
+
+      return `
         <div class="menu-card">
-          <h3>${item[1]}</h3>
-          <p>مشاهده آواتارها</p>
+          <h3>${escapeHTML(
+            categoryNames[category.id] || category.title
+          )}</h3>
+
+          <p>تعداد آواتار: ${items.length}</p>
+
+          ${items.map(avatar => `
+            <div class="avatar-item">
+              <h4>${escapeHTML(avatar.name)}</h4>
+              <p>شناسه: ${escapeHTML(avatar.id)}</p>
+              <p>قیمت: ${Number(avatar.price)} GEMIX</p>
+              <p>درجه: RANGO</p>
+              <p>وضعیت: ${escapeHTML(avatar.status)}</p>
+              <p>گروه: ${escapeHTML(avatar.gender)}</p>
+
+              ${
+                avatar.image
+                  ? `<img src="${escapeHTML(avatar.image)}"
+                       alt="${escapeHTML(avatar.name)}"
+                       loading="lazy">`
+                  : "<p>تصویر هنوز ثبت نشده است.</p>"
+              }
+            </div>
+          `).join("")}
         </div>
-      `).join("")}
-    </div>
-  `;
+      `;
+    }).join("")}
+  </div>
+`;
 
 } else if (category === "stickers") {
 
