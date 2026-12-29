@@ -226,7 +226,7 @@ telegram: {
     serverMustValidateInventory: true,
     preventDuplicateTransactions: true,
     neverResetPlayerInventoryAutomatically: true,
-    avatarPresetMinimum: 1000
+    avatarPresetMinimum: 1500
   },
 
   // Asset storage configuration
