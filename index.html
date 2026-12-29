@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -294,6 +293,7 @@
     <section class="content" id="content">
       <h2 id="contentTitle"></h2>
       <p id="contentDescription"></p>
+      <div id="shopContent"></div>
       <button class="back" onclick="closeSection()">بازگشت</button>
     </section>
 
@@ -335,6 +335,48 @@
       }
     };
 
+   function renderShop() {
+
+  const shop = document.getElementById("shopContent");
+
+  if (!shop || !window.LINGO_STORE) return;
+
+  shop.innerHTML = `
+    <div class="shop-header">
+      <h2>فروشگاه LINGO QUESTly</h2>
+      <p>دنیای شخصی‌سازی و آیتم‌های ویژه</p>
+    </div>
+
+    <div class="shop-categories">
+
+      <button onclick="showShopCategory('avatars')">
+        آواتارهای آماده
+      </button>
+
+      <button onclick="showShopCategory('customization')">
+        شخصی‌سازی آواتار
+      </button>
+
+      <button onclick="showShopCategory('stickers')">
+        استیکرهای تلگرام
+      </button>
+
+      <button onclick="showShopCategory('messages')">
+        پیام‌های MYTHIC
+      </button>
+
+      <button onclick="showShopCategory('folix')">
+        اشتراک‌های فولیکس
+      </button>
+
+    </div>
+
+    <div id="shopItems">
+      <h3>به فروشگاه خوش آمدی!</h3>
+      <p>یک دسته را انتخاب کن.</p>
+    </div>
+  `;
+   } 
     function openSection(id) {
       const section = sections[id];
 
@@ -348,7 +390,9 @@
 
       document.getElementById("contentDescription").textContent =
         section.description;
-
+if (id === "shop") {
+  renderShop();
+}
       document.getElementById("content").classList.add("active");
     }
 
