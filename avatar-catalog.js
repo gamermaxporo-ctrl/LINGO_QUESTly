@@ -69,7 +69,74 @@
       rainbowEffect: true
     },
 
-    avatars: [],
+    avatars: [
+
+  {
+    id: "RANGO-M-0001",
+    name: "Shadow Warrior",
+    category: "anime",
+    gender: "male",
+    rarity: "RANGO",
+    price: 1000,
+    currency: "GEMIX",
+    image: null,
+    design: "original",
+    status: "draft"
+  },
+
+  {
+    id: "RANGO-M-0002",
+    name: "Golden Guardian",
+    category: "animation",
+    gender: "male",
+    rarity: "RANGO",
+    price: 1200,
+    currency: "GEMIX",
+    image: null,
+    design: "original",
+    status: "draft"
+  },
+
+  {
+    id: "RANGO-F-0001",
+    name: "Crystal Princess",
+    category: "animation",
+    gender: "female",
+    rarity: "RANGO",
+    price: 1000,
+    currency: "GEMIX",
+    image: null,
+    design: "original",
+    status: "draft"
+  },
+
+  {
+    id: "RANGO-F-0002",
+    name: "Moonlight Queen",
+    category: "anime",
+    gender: "female",
+    rarity: "RANGO",
+    price: 1200,
+    currency: "GEMIX",
+    image: null,
+    design: "original",
+    status: "draft"
+  },
+
+  {
+    id: "RANGO-M-0003",
+    name: "Storm Knight",
+    category: "wrestling",
+    gender: "male",
+    rarity: "RANGO",
+    price: 1500,
+    currency: "GEMIX",
+    image: null,
+    design: "original",
+    status: "draft"
+  }
+
+],
 
     rules: {
       uniqueIds: true,
