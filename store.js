@@ -104,14 +104,17 @@ window.LINGO_STORE = {
     }
   ],
 
-  avatarRules: {
-    minimumPresets: 1500,
-    readyMadeTier: "RANGO",
-    maleCategory: "male",
-    femaleCategory: "female",
-    genderMustMatch: true,
-    countSeparatelyFromCustomizationItems: true
-  },
+   avatarRules: {
+  minimumPresets: 1500,
+  readyMadeTier: "RANGO",
+  maleCategory: "male",
+  femaleCategory: "female",
+  genderMustMatch: true,
+  avatarGenderRequired: true,
+  filterByPlayerGender: true,
+  crossGenderDisplay: false,
+  countSeparatelyFromCustomizationItems: true
+},
 
   // Customization item categories
   customizationCategories: [
