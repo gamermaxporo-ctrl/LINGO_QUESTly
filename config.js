@@ -20,7 +20,7 @@ window.LINGO_CONFIG = Object.freeze({
   NETWORK: {
     REQUIRED: true,
     OFFLINE_MODE: false,
-    API_BASE_URL: "",
+    API_BASE_URL: "/api",
     REQUEST_TIMEOUT: 15000,
     RETRY_LIMIT: 3,
     HEARTBEAT_INTERVAL: 30000
