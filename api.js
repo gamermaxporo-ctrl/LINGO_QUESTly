@@ -1,148 +1,110 @@
 "use strict";
 
-/*
- * LINGO QUESTly
- * Online API Client
- * Version: 5.0.0.0.0
- */
-
 (function (global) {
   const config = global.LINGO_CONFIG;
 
   if (!config) {
-    throw new Error("LINGO_CONFIG must be loaded before api.js");
+    throw new Error("LINGO_CONFIG_NOT_FOUND");
   }
 
-  class LingoAPIError extends Error {
-    constructor(message, status = 0, data = null) {
-      super(message);
-      this.name = "LingoAPIError";
-      this.status = status;
-      this.data = data;
-    }
-  }
+  const BASE_URL = (
+    config.NETWORK.API_BASE_URL || "/api"
+  ).replace(/\/+$/, "");
 
-  class LingoAPI {
-    constructor() {
-      this.baseURL = config.NETWORK.API_BASE_URL;
-      this.timeout = config.NETWORK.REQUEST_TIMEOUT;
-      this.token = null;
-    }
+  const TIMEOUT = config.NETWORK.REQUEST_TIMEOUT || 15000;
 
-    setToken(token) {
-      this.token = token || null;
-    }
+  let authToken = null;
 
-    clearToken() {
-      this.token = null;
+  async function request(path, options = {}) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), TIMEOUT);
+
+    const headers = new Headers(options.headers || {});
+    headers.set("Accept", "application/json");
+
+    if (options.body !== undefined) {
+      headers.set("Content-Type", "application/json");
     }
 
-    async request(path, options = {}) {
-      if (!this.baseURL) {
-        throw new LingoAPIError(
-          "آدرس سرور هنوز تنظیم نشده است."
-        );
-      }
+    if (authToken) {
+      headers.set("Authorization", "Bearer " + authToken);
+    }
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(
-        () => controller.abort(),
-        this.timeout
+    try {
+      const response = await fetch(
+        BASE_URL + path,
+        {
+          method: options.method || "GET",
+          headers,
+          body: options.body === undefined
+            ? undefined
+            : JSON.stringify(options.body),
+          credentials: "same-origin",
+          cache: "no-store",
+          signal: controller.signal
+        }
       );
 
-      const headers = {
-        "Accept": "application/json",
-        ...(options.headers || {})
-      };
+      const data = await response.json().catch(() => ({}));
 
-      if (options.body !== undefined) {
-        headers["Content-Type"] = "application/json";
-      }
-
-      if (this.token) {
-        headers["Authorization"] = `Bearer ${this.token}`;
-      }
-
-      try {
-        const response = await fetch(
-          `${this.baseURL.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`,
-          {
-            method: options.method || "GET",
-            headers,
-            body: options.body === undefined
-              ? undefined
-              : JSON.stringify(options.body),
-            credentials: "omit",
-            cache: "no-store",
-            signal: controller.signal
-          }
+      if (!response.ok) {
+        const error = new Error(
+          data.message || "خطا در ارتباط با سرور"
         );
-
-        const contentType =
-          response.headers.get("content-type") || "";
-
-        const data = contentType.includes("application/json")
-          ? await response.json()
-          : await response.text();
-
-        if (!response.ok) {
-          throw new LingoAPIError(
-            data?.message || "درخواست ناموفق بود.",
-            response.status,
-            data
-          );
-        }
-
-        return data;
-
-      } catch (error) {
-        if (error.name === "AbortError") {
-          throw new LingoAPIError("زمان درخواست به پایان رسید.");
-        }
-
-        if (error instanceof LingoAPIError) {
-          throw error;
-        }
-
-        throw new LingoAPIError(
-          "ارتباط با سرور برقرار نشد."
-        );
-
-      } finally {
-        clearTimeout(timeoutId);
+        error.status = response.status;
+        error.code = data.error || "API_ERROR";
+        throw error;
       }
-    }
 
-    get(path) {
-      return this.request(path);
-    }
+      return data;
 
-    post(path, data) {
-      return this.request(path, {
-        method: "POST",
-        body: data
-      });
-    }
-
-    put(path, data) {
-      return this.request(path, {
-        method: "PUT",
-        body: data
-      });
-    }
-
-    delete(path) {
-      return this.request(path, {
-        method: "DELETE"
-      });
-    }
-
-    health() {
-      return this.get("/health");
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
-  global.LingoAPIError = LingoAPIError;
-  global.LINGO_API = new LingoAPI();
+  const API = {
+    get(path) {
+      return request(path);
+    },
+
+    post(path, body) {
+      return request(path, {
+        method: "POST",
+        body
+      });
+    },
+
+    put(path, body) {
+      return request(path, {
+        method: "PUT",
+        body
+      });
+    },
+
+    delete(path) {
+      return request(path, {
+        method: "DELETE"
+      });
+    },
+
+    health() {
+      return request("/health");
+    },
+
+    version() {
+      return request("/version");
+    },
+
+    setToken(token) {
+      authToken = token || null;
+    },
+
+    clearToken() {
+      authToken = null;
+    }
+  };
+
+  global.LINGO_API = Object.freeze(API);
 
 })(window);
