@@ -1,0 +1,16 @@
+{
+  "name": "lingo-questly",
+  "version": "5.0.0",
+  "private": true,
+  "description": "LINGO QUESTly application server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
